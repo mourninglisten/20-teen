@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>University ID Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,sans-serif;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+.container{
+  max-width:1200px;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+}
+
+.box{
+  background:#fff;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+h2{margin-top:0;font-weight:700}
+
+label{font-weight:600;margin-top:14px;display:block;font-size:13px}
+
+input,select{
+  width:100%;
+  padding:11px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+button{
+  margin-top:16px;
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1f4037,#99f2c8);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== POSTER ID ===== */
+.id-card{
+  width:260px;
+  height:420px;
+  border-radius:22px;
+  overflow:hidden;
+  color:#fff;
+  position:relative;
+  margin:auto;
+  box-shadow:0 15px 30px rgba(0,0,0,.45);
+}
+
+.stripe{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:70px;
+}
+
+.logo{
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:46px;
+  height:46px;
+  background:#fff;
+  border-radius:50%;
+  padding:5px;
+}
+
+.logo img{width:100%;height:100%;object-fit:contain}
+
+.card-body{
+  margin-top:80px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.photo{
+  width:130px;
+  height:160px;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.photo img{width:100%;height:100%;object-fit:cover}
+
+.school{
+  font-weight:700;
+  text-align:center;
+  line-height:1.2;
+}
+
+.info{
+  width:100%;
+  text-align:center;
+  font-size:11px;
+  line-height:1.35;
+}
+
+.footer{
+  position:absolute;
+  bottom:10px;
+  left:14px;
+  right:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  font-size:9px;
+  opacity:.9;
+}
+
+.footer-right{
+  text-align:right;
+}
+
+.footer-right img{
+  width:90px;
+  height:30px;
+  object-fit:contain;
+  display:block;
+  margin-bottom:2px;
+}
+
+@media(max-width:900px){
+  .container{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="box">
+<h2>🎓 University ID Generator</h2>
+
+<label>University</label>
+<select id="school" onchange="applyTheme()">
+<option value="">Select University</option>
+<option value="up">University of the Philippines</option>
+<option value="admu">Ateneo de Manila University</option>
+<option value="dlsu">De La Salle University</option>
+<option value="ust">University of Santo Tomas</option>
+<option value="nu">National University</option>
+<option value="cvsu">Cavite State University</option>
+<option value="umak">University of Makati</option>
+<option value="sti">STI College</option>
+<option value="pup">Polytechnic University of the Philippines</option>
+</select>
+
+<label>Role / Course</label>
+<select id="role">
+<option>Student</option>
+<option>Faculty</option>
+<option>Bachelor of Science in Computer Science</option>
+<option>Bachelor of Science in Information Technology</option>
+<option>Bachelor of Science in Business Administration</option>
+<option>Bachelor of Science in Accountancy</option>
+<option>Bachelor of Science in Civil Engineering</option>
+<option>Bachelor of Science in Architecture</option>
+<option>Bachelor of Science in Nursing</option>
+<option>Bachelor of Education</option>
+<option>Bachelor of Science in Hospitality Management</option>
+<option>Bachelor of Science in Tourism Management</option>
+<option>Bachelor of Science in Criminology</option>
+<option>Bachelor of Science in Psychology</option>
+<option>Bachelor of Science in Office Administration</option>
+<option>Bachelor of Science in Public Administration</option>
+<option>Bachelor of Science in Social Work</option>
+<option>Bachelor of Arts in Communication</option>
+<option>Bachelor of Arts in English</option>
+<option>Bachelor of Arts in Political Science</option>
+<option>Bachelor of Arts in Sociology</option>
+<option>Bachelor of Elementary Education</option>
+<option>Bachelor of Secondary Education</option>
+<option>Bachelor of Science in Hotel and Restaurant Management</option>
+<option>Bachelor of Science in Industrial Engineering</option>
+<option>Bachelor of Science in Mechanical Engineering</option>
+<option>Bachelor of Science in Electrical Engineering</option>
+<option>Bachelor of Science in Electronics Engineering</option>
+<option>Bachelor of Science in Marine Transportation</option>
+<option>Bachelor of Science in Marine Engineering</option>
+<option>Bachelor of Fine Arts</option>
+<option>Bachelor of Multimedia Arts</option>
+</select>
+
+<label>Full Name</label>
+<input id="name">
+
+<label>ID Number</label>
+<input id="idNumber" maxlength="10">
+
+<label>Academic Year</label>
+<input id="acadYear" placeholder="2025–2026">
+
+<label>Valid Until</label>
+<input type="date" id="validity">
+
+<label>Photo</label>
+<input type="file" id="photoInput" accept="image/*">
+
+<label>Signature</label>
+<canvas id="sigPad" width="300" height="120" style="border:1px dashed #ccc;border-radius:10px"></canvas>
+<button type="button" onclick="clearSignature()">Clear Signature</button>
+
+<button onclick="generateID()">Generate ID</button>
+<button onclick="downloadJPEG()">Save as Image</button>
+</div>
+
+<!-- PREVIEW -->
+<div class="box">
+<h2>✨ Live Preview</h2>
+
+<div id="idCard" class="id-card">
+<div class="stripe" id="stripe"></div>
+<div class="logo" data-html2canvas-ignore="true">
+  <img id="logo">
+</div>
+
+<div class="card-body">
+<div class="photo" id="photoPreview"></div>
+
+<div class="school" id="schoolPreview">UNIVERSITY</div>
+
+<div class="info">
+<strong id="namePreview">FULL NAME</strong><br>
+ID: <span id="idPreview">0000000000</span><br>
+<span id="rolePreview">COURSE</span><br>
+AY: <span id="ayPreview">----</span><br>
+Valid: <span id="validPreview">----</span>
+</div>
+</div>
+
+<div class="footer">
+<span>VALID WHILE ENROLLED</span>
+<div class="footer-right">
+<img id="sigPreview">
+<span>OFFICIAL ID</span>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+/* ==== ELEMENTS ==== */
+const school=document.getElementById('school');
+const role=document.getElementById('role');
+const nameInput=document.getElementById('name');
+const idNumber=document.getElementById('idNumber');
+const acadYear=document.getElementById('acadYear');
+const validity=document.getElementById('validity');
+const photoInput=document.getElementById('photoInput');
+
+const idCard=document.getElementById('idCard');
+const stripe=document.getElementById('stripe');
+const logo=document.getElementById('logo');
+
+const schoolPreview=document.getElementById('schoolPreview');
+const namePreview=document.getElementById('namePreview');
+const idPreview=document.getElementById('idPreview');
+const rolePreview=document.getElementById('rolePreview');
+const ayPreview=document.getElementById('ayPreview');
+const validPreview=document.getElementById('validPreview');
+const photoPreview=document.getElementById('photoPreview');
+const sigPreview=document.getElementById('sigPreview');
+
+/* ==== THEMES ==== */
+const themes={ 
+up:{bg:'linear-gradient(135deg,#7b1113,#a31d21)',stripe:'#ffd700',font:'Poppins',logo:'up.jpeg'}, 
+admu:{bg:'linear-gradient(135deg,#003a8f,#0057b8)',stripe:'#fff',font:'Montserrat',logo:'admu.jpeg'}, 
+dlsu:{bg:'linear-gradient(135deg,#00563f,#0a7f5a)',stripe:'#fff',font:'Inter',logo:'dlsu.jpeg'}, 
+ust:{bg:'linear-gradient(135deg,#f5c400,#ff9f1c)',stripe:'#fff',font:'Poppins',logo:'ust.jpeg'}, 
+nu:{bg:'linear-gradient(135deg,#003a8f,#f5c400)',stripe:'#000',font:'Montserrat',logo:'nu.jpeg'}, 
+cvsu:{bg:'linear-gradient(135deg,#1b5e20,#4caf50)',stripe:'#fff',font:'Inter',logo:'cvsu.jpeg'}, 
+umak:{bg:'linear-gradient(135deg,#004d40,#00796b)',stripe:'#fff',font:'Poppins',logo:'umak.jpeg'}, 
+sti:{bg:'linear-gradient(135deg,#003366,#0066cc)',stripe:'#f5c400',font:'Montserrat',logo:'sti.jpeg'}, 
+pup:{bg:'linear-gradient(135deg,#800000,#a00000)',stripe:'#ffd700',font:'Poppins',logo:'pup.jpeg'} };
+
+function applyTheme(){
+if(!themes[school.value])return;
+idCard.style.background=themes[school.value].bg;
+stripe.style.background=themes[school.value].stripe;
+idCard.style.fontFamily=themes[school.value].font;
+logo.src=themes[school.value].logo;
+
+const text=school.options[school.selectedIndex].text;
+schoolPreview.innerText=text;
+
+/* AUTO FONT SIZE */
+let size=13;
+if(text.length>28) size=12;
+if(text.length>38) size=11;
+if(text.length>48) size=10;
+schoolPreview.style.fontSize=size+'px';
+}
+
+/* ==== SIGNATURE ==== */
+const sigPad=document.getElementById('sigPad');
+const ctx=sigPad.getContext('2d');
+let drawing=false;
+
+sigPad.onmousedown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.offsetX,e.offsetY);}
+sigPad.onmousemove=e=>{if(drawing){ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke();}}
+sigPad.onmouseup=()=>drawing=false;
+sigPad.onmouseleave=()=>drawing=false;
+function clearSignature(){ctx.clearRect(0,0,sigPad.width,sigPad.height);}
+
+/* ==== GENERATE ==== */
+function generateID(){
+if(!photoInput.files.length){alert('Photo required');return;}
+
+namePreview.innerText=nameInput.value.toUpperCase();
+idPreview.innerText=idNumber.value;
+rolePreview.innerText=role.value;
+ayPreview.innerText=acadYear.value;
+validPreview.innerText=validity.value;
+sigPreview.src=sigPad.toDataURL();
+
+const r=new FileReader();
+r.onload=e=>photoPreview.innerHTML=`<img src="${e.target.result}">`;
+r.readAsDataURL(photoInput.files[0]);
+}
+
+function downloadJPEG(){
+  html2canvas(document.getElementById('idCard'), {
+    scale: 3,
+    backgroundColor: null
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'university-id.jpg';
+    link.href = canvas.toDataURL('image/jpeg', 1.0);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+}
+</script>
+
+
+</body>
+</html>
